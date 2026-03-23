@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .input-field {
+            padding: 12px 16px;
+            border: 1px solid black;
+            border-radius: 8px;
+            width: 256px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font: inherit;
+            font-feature-settings: inherit;
+            font-variation-settings: inherit;
+            letter-spacing: inherit;
+            background-color: transparent;
+            opacity: 1;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: oklch(62.3% 0.214 259.815);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+        }
+
+        .button {
+            padding: 12px 16px;
+            background-color: oklch(62.3% 0.214 259.815);
+            color: white;
+            border-radius: 8px;
+            width: 290px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: none;
+        }
+
+        .button:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <input id="email" placeholder="Enter email" class="input-field"/>
+    <input type="password" id="password" placeholder="Enter password" class="input-field"/>
+    <button onclick="signin()" class="button">Sign in</button>
+
+    <script>
+        function signin() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const textElement = document.getElementById("text");
+
+            if (email === "" || password === "") {
+                textElement.textContent = "Please fill in all fields";
+                textElement.className = "error";
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                textElement.textContent = "Please enter a valid email";
+                textElement.className = "error";
+                return;
+            }
+
+            if (email === "khuslen@gmail.com" && password === "12345") {
+                textElement.textContent = "Sign in successful!";
+                textElement.className = "success";
+            } else {
+                textElement.textContent = "Incorrect email or password";
+                textElement.className = "error";
+            }
+        }
+    </script>
+</body>
+</html>
